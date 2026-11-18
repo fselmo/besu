@@ -35,6 +35,7 @@
 - `--snapsync-synchronizer-pre-checkpoint-headers-only-enabled` is deprecated (since 26.8.1) and will be removed in a future release; the flag is now a silent no-op.
 - JSON-RPC methods will reject a malformed address parameter with `Invalid params` (`-32602`). An address must be `0x` or `0X` followed by exactly 40 hex digits (20 bytes). Today a shorter value is left-padded with zeros, so a call can read or act on a different account than intended. This also applies to the account keys of state overrides in `eth_call`, `eth_estimateGas` and `eth_simulateV1`. Clients that send short or unprefixed addresses will need to send the full 20-byte address. [#11888](https://github.com/besu-eth/besu/pull/11888)
 - The `evmstacksize` genesis option is deprecated and will be removed in a future release; system calls already ignore it and use a stack size of 1024. [#11871](https://github.com/besu-eth/besu/pull/11871)
+- `evmtool block-test --block-access-list` and `--noblock-access-list`, added in 26.10.2, are deprecated and hidden, and will be removed in a future release. `--noblock-access-list` is now `--bal-withhold`, the name the client test runner interface gives the flag; access lists are delivered by default. [#11842](https://github.com/besu-eth/besu/pull/11842)
 
 ### Bug fixes
 - `testing_buildBlockV1` and `testing_commitBlockV1` answer a malformed or null entry in `payloadAttributes.withdrawals` with `Invalid params` (`-32602`). It was an `Internal error` (`-32603`) logged at ERROR. [#12203](https://github.com/besu-eth/besu/pull/12203)

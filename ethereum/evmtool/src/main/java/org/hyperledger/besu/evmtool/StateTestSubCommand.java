@@ -550,7 +550,9 @@ public class StateTestSubCommand implements Runnable, IExitCodeGenerator {
       // every fork built on them keep Prague's blob target, max and update fraction.
       final ProtocolSchedule protocolSchedule =
           ReferenceTestProtocolSchedules.cached(
-                  parentCommand.getEvmConfiguration(), spec.getBlobScheduleOptions().orElse(null))
+                  parentCommand.getEvmConfiguration(),
+                  spec.getBlobScheduleOptions().orElse(null),
+                  false)
               .getByName(forkName);
       if (protocolSchedule == null) {
         throw new UnsupportedForkException(forkName);

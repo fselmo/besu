@@ -60,7 +60,8 @@ public class GeneralStateReferenceTestTools {
     // every fork built on them keep Prague's blob target, max and update fraction.
     return ReferenceTestProtocolSchedules.cached(
             ReferenceTestProtocolSchedules.evmConfiguration(),
-            spec.getBlobScheduleOptions().orElse(null))
+            spec.getBlobScheduleOptions().orElse(null),
+            false)
         .getByName(spec.getFork())
         .getByBlockHeader(BlockHeaderBuilder.createDefault().buildBlockHeader());
   }

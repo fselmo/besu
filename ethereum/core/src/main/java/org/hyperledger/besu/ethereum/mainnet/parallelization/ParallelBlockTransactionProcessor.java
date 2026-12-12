@@ -54,6 +54,7 @@ public abstract class ParallelBlockTransactionProcessor {
   // a thread of its own: the optimistic processor's chained runs share one task per chain, which
   // only abort() interrupts, through the chain's own handle.
   protected InterruptibleExecution[] executionSlots;
+
   /**
    * Returns the execution path this processor runs a block's transactions on.
    *

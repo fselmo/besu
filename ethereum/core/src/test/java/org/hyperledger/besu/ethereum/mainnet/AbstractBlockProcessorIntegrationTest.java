@@ -573,7 +573,9 @@ class AbstractBlockProcessorIntegrationTest {
                 .block(overBudget)
                 .blockAccessList(Optional.empty())
                 .build());
-    assertThat(result).isSameAs(BlockProcessingResult.INSUFFICIENT_BLOCK_GAS);
+    assertThat(result.isFailed()).isTrue();
+    assertThat(result.errorMessage)
+        .isEqualTo(BlockProcessingResult.INSUFFICIENT_BLOCK_GAS.errorMessage);
 
     // A valid block on the same parent, processed on the same world state, only succeeds if the
     // first transfer was reset; otherwise its own first transfer fails on its nonce.
